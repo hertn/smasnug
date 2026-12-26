@@ -10,14 +10,15 @@
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><img src="pictures/home.jpg" width="100%" alt="A mountain in evening light, a dark band with four round white buttons, and a row of app tiles at the bottom"><br><b>Home</b></td>
-    <td width="50%" align="center" valign="top"><img src="pictures/buttons.jpg" width="100%" alt="The same screen with the second round button chosen: it has a blue ring and its name under it"><br><b>Buttons</b></td>
+    <td width="50%" align="center" valign="top"><img src="pictures/home.jpg" width="100%" alt="A mountain in evening light above a blue strip with small icons on the left and square app tiles, the chosen tile larger"><br><b>Home</b></td>
+    <td width="50%" align="center" valign="top"><img src="pictures/buttons.jpg" width="100%" alt="The same screen with one of the small icons chosen: it has a light blue square and its name under it"><br><b>Buttons</b></td>
   </tr>
 </table>
 
-- One strip of apps; the chosen one grows and the others make room
-- Round buttons for settings, inputs, the app store and skins
-- Soft ticks while you browse
+- One strip of square app tiles; the chosen one fills the strip
+- Films, series and videos from the chosen app above the strip, when the app offers them
+- Icons for settings, inputs, the app store and skins
+- A soft, low note for every move
 
 ## Install
 

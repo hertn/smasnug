@@ -1,39 +1,40 @@
 """Draws the pictures, makes the sounds and writes skin.json: uv run --no-project --with pillow --with resvg-py --with numpy python make.py"""
 import json, io, wave, numpy as np, resvg_py
-from PIL import Image, ImageFilter, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance
 def svg(w, h, body): return Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>')))).convert('RGBA')
-def crop(im, top): w, h = im.size; k = w * 9 // 16; t = int((h - k) * top); return im.crop((0, t, w, t + k)).resize((1920, 1080), Image.LANCZOS)
-def write(s): json.dump(s, open('skin.json', 'w'), indent=2)
 
-# --- Smasnug: photo, blurred pane with round buttons, strip of apps ---
-im = crop(Image.open('source/alaska.jpg').convert('RGB').crop((0, 0) + (lambda s: (s[1] * 16 // 9, s[1]))(Image.open('source/alaska.jpg').size)), 0)
-im = ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.15)).enhance(1.15)
-up = im.copy(); up = im.resize((1920, 1080)); soft = up.filter(ImageFilter.GaussianBlur(60))
-tint = svg(1920, 1080, '<defs><linearGradient id="g"><stop offset="0" stop-color="#0c4a66"/><stop offset=".5" stop-color="#38606b"/><stop offset="1" stop-color="#8a5438"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#g)"/>').convert('RGB')
-pane = Image.blend(soft, tint, .72); pane = ImageEnhance.Brightness(pane).enhance(.72); up.paste(pane.crop((0, 596, 1920, 866)), (0, 596))
-strip = Image.blend(soft, Image.new('RGB', (1920, 1080), '#4b5663'), .8); up.paste(strip.crop((0, 866, 1920, 1080)), (0, 866)); ImageDraw.Draw(up).line((0, 596, 1920, 596), fill='#7fb0c4', width=2)
-up.save('back.jpg', quality=90)
-write({'name': 'Smasnug', 'version': '1.0', 'background': {'image': 'back.jpg'}, 'effects': {'smooth': True, 'glass': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.5, 'open': 'fade'},
-  'clock': {'x': 1860, 'y': 60, 'size': 46, 'weight': 500, 'color': '#ffffff', 'align': 'right', 'shadow': '#00000080'},
-  'decorations': [{'text': '{app}', 'x': 60, 'y': 616, 'size': 38, 'weight': 500, 'color': '#ffffff'}],
-  'apps': {'layout': 'row', 'x': 60, 'y': 906, 'width': 204, 'gap': 6, 'spread': True, 'selected': {'grow': 1.18, 'border': '#ffffff', 'borderWidth': 5}, 'name': {'show': 'never'}},
-  'settingsButton': {'x': 74, 'y': 692, 'size': 104, 'gap': 72, 'color': '#3b4753', 'background': '#ffffffd9', 'selected': {'background': '#ffffff', 'border': '#2aa3ff', 'borderWidth': 8, 'grow': 1.12}, 'names': {'size': 28, 'color': '#ffffff'},
-    'buttons': [{'does': 'settings'}, {'does': 'inputs', 'image': 'inputs.png'}, {'does': 'store', 'image': 'store.png'}, {'does': 'skins', 'image': 'skins.png'}]},
-  'menu': {'x': 60, 'y': 180, 'width': 900, 'rowHeight': 78, 'size': 36, 'color': '#ffffff', 'background': '#12293ab3', 'title': {'x': 84, 'y': 80, 'size': 54, 'weight': 500, 'color': '#ffffff'},
-           'preview': {'x': 1080, 'y': 330, 'width': 740, 'border': '#ffffff', 'borderWidth': 4}, 'selected': {'color': '#ffffff', 'background': '#1f8fe0'}},
-  'options': {'x': 1260, 'y': 200, 'width': 600, 'background': '#12293acc'}, 'sounds': {'forward': 'forward.wav', 'back': 'back.wav', 'open': 'open.wav'},
-  'credits': {'Creator': 'hertn', 'Icons and sounds': 'hertn', 'Photo': 'Denali National Park'}})
+STRIP, LOW, TOP, END = '#11405a', '#112f42', 902, 1055   # the strip with the apps, and what is under it
+CELL, LEFT = 96, 24                                     # the flat buttons at the left of the strip
+RIGHT = LEFT + 4 * CELL
+im = Image.open('source/alaska.jpg').convert('RGB'); w, h = im.size; im = im.crop((0, 0, h * 16 // 9, h)).resize((1920, 1080), Image.LANCZOS)
+im = ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.12).convert('RGBA')
+im.alpha_composite(svg(1920, 1080, f'''<defs><linearGradient id="g" x1="0" y1="560" x2="0" y2="{TOP}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{LOW}" stop-opacity="0"/><stop offset=".2" stop-color="{LOW}" stop-opacity=".72"/><stop offset="1" stop-color="{LOW}" stop-opacity=".93"/></linearGradient></defs>
+<rect y="560" width="1920" height="{TOP-560}" fill="url(#g)"/><rect y="{TOP}" width="1920" height="{END-TOP}" fill="{STRIP}"/><rect x="{RIGHT+6}" y="{TOP+26}" width="2" height="{END-TOP-52}" fill="#8fb0c0"/><rect y="{END}" width="1920" height="{1080-END}" fill="{LOW}"/>'''))
+im.convert('RGB').save('back.jpg', quality=91)
+# flat icons, a little low in their square: that puts them in the middle of the strip
+for f in ('inputs', 'store', 'skins'):
+    i = Image.open(f'source/{f}.png').convert('RGBA').resize((176, 176), Image.LANCZOS); o = Image.new('RGBA', (200, 200)); o.paste(i, (12, 32)); o.save(f + '.png')
+teeth = ''.join(f'<rect x="92" y="78" width="16" height="16" rx="3" transform="rotate({a} 100 120)"/>' for a in range(0, 360, 45))
+svg(200, 200, f'<g fill="#fff">{teeth}</g><circle cx="100" cy="120" r="27" fill="none" stroke="#fff" stroke-width="9"/><circle cx="100" cy="120" r="9" fill="#fff"/>').save('settings.png')
 
-# --- sounds, all made here ---
+json.dump({'name': 'Smasnug', 'version': '1.1', 'background': {'image': 'back.jpg'}, 'effects': {'smooth': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.6, 'background': 'cut'},
+  'clock': {'x': 1860, 'y': 56, 'size': 42, 'weight': 500, 'color': '#ffffff', 'align': 'right', 'shadow': '#00000080'},
+  'decorations': [{'image': 'back.jpg', 'x': 0, 'y': 0, 'width': 1920}],
+  'apps': {'layout': 'grid', 'columns': 12, 'x': RIGHT + 26, 'y': TOP + 21, 'width': 110, 'shape': 1, 'gap': 10, 'rowGap': 60, 'selected': {'grow': 1.39, 'shadow': .5}, 'name': {'show': 'never'}},
+  'shelf': {'title': {'x': 60, 'y': 556, 'size': 34, 'weight': 500, 'color': '#ffffff'}, 'width': 1400,
+            'posters': {'x': 60, 'bottom': 850, 'height': 214, 'gap': 10, 'headingSize': 28, 'color': '#ffffff', 'selected': {'grow': 1.06, 'border': '#ffffff', 'borderWidth': 4}}},
+  'settingsButton': {'x': LEFT, 'y': TOP + 18, 'size': CELL, 'gap': 0, 'corner': 0, 'color': '#dfe9ec', 'background': STRIP, 'selected': {'background': '#2f7fa8'}, 'names': {'size': 21, 'color': '#ffffff'},
+    'buttons': [{'does': 'settings', 'image': 'settings.png'}, {'does': 'inputs', 'image': 'inputs.png'}, {'does': 'store', 'image': 'store.png'}, {'does': 'skins', 'image': 'skins.png'}]},
+  'menu': {'x': 60, 'y': 180, 'width': 820, 'rowHeight': 78, 'size': 34, 'color': '#e6eef0', 'background': '#112f42f2', 'title': {'x': 78, 'y': 80, 'size': 50, 'weight': 500, 'color': '#ffffff'},
+           'preview': {'x': 1000, 'y': 330, 'width': 820, 'border': '#ffffff', 'borderWidth': 3}, 'selected': {'color': '#112f42', 'background': '#ffffff'}},
+  'options': {'x': 1260, 'y': 200, 'width': 600, 'background': '#11405af5'},
+  'sounds': {'forward': 'forward.wav', 'back': 'back.wav', 'open': 'open.wav'},
+  'credits': {'Creator': 'hertn', 'Icons and sounds': 'hertn', 'Photo': 'Denali National Park'}}, open('skin.json', 'w'), indent=2)
+
+# --- sounds: one soft, pure note. The same for every move, a little higher when an app opens ---
 R = 44100
-def save(f, s, peak=.9):
-    s = s / np.abs(s).max() * peak; s[-60:] *= np.linspace(1, 0, 60)
-    with wave.open(f, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((s * 32767).astype('<i2').tobytes())
-def tone(f, long, fade, glide=1.): t = np.arange(int(R * long)) / R; return np.sin(2 * np.pi * f * (t + (glide - 1) * t * t / (2 * long))) * np.exp(-t / fade) * np.minimum(t / .0008, 1)
-def after(*parts):   # (start in seconds, sound) laid over each other
-    out = np.zeros(max(int(R * at) + len(x) for at, x in parts))
-    for at, x in parts: k = int(R * at); out[k:k + len(x)] += x
-    return out
-def tock(f): return tone(f, .05, .007) + .5 * tone(f * 2.7, .05, .003)   # a dry wooden tick
-save('forward.wav', tock(640), .8); save('back.wav', tock(540), .8)
-save('open.wav', after((0, tone(523, .5, .12)), (.09, tone(784, .5, .16))), .6)
+def save(f, s, peak):
+    s = s / np.abs(s).max() * peak; s[-200:] *= np.linspace(1, 0, 200)
+    with wave.open(f, 'wb') as o: o.setnchannels(1); o.setsampwidth(2); o.setframerate(R); o.writeframes((s * 32767).astype('<i2').tobytes())
+def blip(note, long, rise, fade): t = np.arange(int(R * long)) / R; return np.sin(2 * np.pi * note * t) * np.minimum(t / rise, 1) ** 1.5 * np.exp(-np.maximum(t - rise, 0) / fade)
+save('forward.wav', blip(393, .13, .011, .042), .5); save('back.wav', blip(393, .13, .011, .042), .5); save('open.wav', blip(494, .16, .009, .043), .6)
