@@ -18,6 +18,7 @@
 - One strip of square app tiles; the chosen one fills the strip
 - What the chosen app has to offer fills the screen, or stands in a row above the strip. An app that offers nothing gets a glow in its own colours
 - Icons for settings, inputs, the app store and skins
+- Its own control center: hold Home (needs Skinny Launcher 1.2)
 
 ## Install
 

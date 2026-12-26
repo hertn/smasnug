@@ -1,6 +1,6 @@
 {
   "name": "Smasnug",
-  "version": "1.3",
+  "version": "1.4",
   "background": {
     "color": "#112f42"
   },
@@ -135,6 +135,51 @@
     "y": 200,
     "width": 600,
     "background": "#11405af5"
+  },
+  "controlCenter": {
+    "x": 1330,
+    "y": 0,
+    "width": 590,
+    "height": 1080,
+    "background": "#11405a",
+    "backgroundEnd": "#112f42",
+    "dim": 0.35,
+    "open": "slide",
+    "clock": {
+      "x": 1380,
+      "y": 64,
+      "size": 72,
+      "weight": 500,
+      "color": "#ffffff"
+    },
+    "date": {
+      "x": 1382,
+      "y": 156,
+      "size": 28,
+      "color": "#b9cbd3"
+    },
+    "buttons": {
+      "columns": 1,
+      "x": 1350,
+      "y": 232,
+      "width": 550,
+      "height": 82,
+      "gap": 4,
+      "size": 29,
+      "weight": 500,
+      "color": "#e6eef0",
+      "iconSize": 36,
+      "iconX": 24,
+      "textX": 84,
+      "selected": {
+        "color": "#112f42",
+        "background": "#ffffff"
+      }
+    },
+    "note": {
+      "y": 946,
+      "size": 26
+    }
   },
   "credits": {
     "Creator": "hertn",

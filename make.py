@@ -16,7 +16,7 @@ for f in ('inputs', 'store', 'skins'):
 teeth = ''.join(f'<rect x="92" y="78" width="16" height="16" rx="3" transform="rotate({a} 100 120)"/>' for a in range(0, 360, 45))
 svg(200, 200, f'<g fill="#fff">{teeth}</g><circle cx="100" cy="120" r="27" fill="none" stroke="#fff" stroke-width="9"/><circle cx="100" cy="120" r="9" fill="#fff"/>').save('settings.png')
 
-json.dump({'name': 'Smasnug', 'version': '1.3', 'background': {'color': LOW}, 'effects': {'smooth': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.6, 'background': 'fade'},
+json.dump({'name': 'Smasnug', 'version': '1.4', 'background': {'color': LOW}, 'effects': {'smooth': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.6, 'background': 'fade'},
   'clock': {'x': 1860, 'y': 56, 'size': 42, 'weight': 500, 'color': '#ffffff', 'align': 'right', 'shadow': '#00000080'},
   'decorations': [{'image': 'strip.png', 'x': 0, 'y': FADE, 'width': 1920}],
   'apps': {'layout': 'grid', 'columns': 12, 'x': RIGHT + 26, 'y': TOP + 21, 'width': 110, 'shape': 1, 'gap': 10, 'rowGap': 60, 'selected': {'grow': 1.39, 'shadow': .5}, 'name': {'show': 'never'}},
@@ -27,4 +27,9 @@ json.dump({'name': 'Smasnug', 'version': '1.3', 'background': {'color': LOW}, 'e
   'menu': {'x': 60, 'y': 180, 'width': 820, 'rowHeight': 78, 'size': 34, 'color': '#e6eef0', 'background': '#112f42f2', 'title': {'x': 78, 'y': 80, 'size': 50, 'weight': 500, 'color': '#ffffff'},
            'preview': {'x': 1000, 'y': 330, 'width': 820, 'border': '#ffffff', 'borderWidth': 3}, 'selected': {'color': '#112f42', 'background': '#ffffff'}},
   'options': {'x': 1260, 'y': 200, 'width': 600, 'background': '#11405af5'},
+  # the control center: a bar along the right side, one line for each thing
+  'controlCenter': {'x': 1330, 'y': 0, 'width': 590, 'height': 1080, 'background': STRIP, 'backgroundEnd': LOW, 'dim': .35, 'open': 'slide',
+    'clock': {'x': 1380, 'y': 64, 'size': 72, 'weight': 500, 'color': '#ffffff'}, 'date': {'x': 1382, 'y': 156, 'size': 28, 'color': '#b9cbd3'},
+    'buttons': {'columns': 1, 'x': 1350, 'y': 232, 'width': 550, 'height': 82, 'gap': 4, 'size': 29, 'weight': 500, 'color': '#e6eef0', 'iconSize': 36, 'iconX': 24, 'textX': 84, 'selected': {'color': '#112f42', 'background': '#ffffff'}},
+    'note': {'y': 946, 'size': 26}},
   'credits': {'Creator': 'hertn', 'Icons': 'hertn'}}, open('skin.json', 'w'), indent=2)
