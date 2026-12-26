@@ -1,5 +1,5 @@
-"""Draws the pictures, makes the sounds and writes skin.json: uv run --no-project --with pillow --with resvg-py --with numpy python make.py"""
-import json, io, wave, numpy as np, resvg_py
+"""Draws the pictures and writes skin.json: uv run --no-project --with pillow --with resvg-py python make.py"""
+import json, io, resvg_py
 from PIL import Image
 def svg(w, h, body): return Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>')))).convert('RGBA')
 
@@ -16,7 +16,7 @@ for f in ('inputs', 'store', 'skins'):
 teeth = ''.join(f'<rect x="92" y="78" width="16" height="16" rx="3" transform="rotate({a} 100 120)"/>' for a in range(0, 360, 45))
 svg(200, 200, f'<g fill="#fff">{teeth}</g><circle cx="100" cy="120" r="27" fill="none" stroke="#fff" stroke-width="9"/><circle cx="100" cy="120" r="9" fill="#fff"/>').save('settings.png')
 
-json.dump({'name': 'Smasnug', 'version': '1.2', 'background': {'color': LOW}, 'effects': {'smooth': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.6, 'background': 'fade'},
+json.dump({'name': 'Smasnug', 'version': '1.3', 'background': {'color': LOW}, 'effects': {'smooth': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.6, 'background': 'fade'},
   'clock': {'x': 1860, 'y': 56, 'size': 42, 'weight': 500, 'color': '#ffffff', 'align': 'right', 'shadow': '#00000080'},
   'decorations': [{'image': 'strip.png', 'x': 0, 'y': FADE, 'width': 1920}],
   'apps': {'layout': 'grid', 'columns': 12, 'x': RIGHT + 26, 'y': TOP + 21, 'width': 110, 'shape': 1, 'gap': 10, 'rowGap': 60, 'selected': {'grow': 1.39, 'shadow': .5}, 'name': {'show': 'never'}},
@@ -27,13 +27,4 @@ json.dump({'name': 'Smasnug', 'version': '1.2', 'background': {'color': LOW}, 'e
   'menu': {'x': 60, 'y': 180, 'width': 820, 'rowHeight': 78, 'size': 34, 'color': '#e6eef0', 'background': '#112f42f2', 'title': {'x': 78, 'y': 80, 'size': 50, 'weight': 500, 'color': '#ffffff'},
            'preview': {'x': 1000, 'y': 330, 'width': 820, 'border': '#ffffff', 'borderWidth': 3}, 'selected': {'color': '#112f42', 'background': '#ffffff'}},
   'options': {'x': 1260, 'y': 200, 'width': 600, 'background': '#11405af5'},
-  'sounds': {'forward': 'forward.wav', 'back': 'back.wav', 'open': 'open.wav'},
-  'credits': {'Creator': 'hertn', 'Icons and sounds': 'hertn'}}, open('skin.json', 'w'), indent=2)
-
-# --- sounds: one soft, pure note. The same for every move, a little higher when an app opens ---
-R = 44100
-def save(f, s, peak):
-    s = s / np.abs(s).max() * peak; s[-200:] *= np.linspace(1, 0, 200)
-    with wave.open(f, 'wb') as o: o.setnchannels(1); o.setsampwidth(2); o.setframerate(R); o.writeframes((s * 32767).astype('<i2').tobytes())
-def blip(note, long, rise, fade): t = np.arange(int(R * long)) / R; return np.sin(2 * np.pi * note * t) * np.minimum(t / rise, 1) ** 1.5 * np.exp(-np.maximum(t - rise, 0) / fade)
-save('forward.wav', blip(393, .13, .011, .042), .5); save('back.wav', blip(393, .13, .011, .042), .5); save('open.wav', blip(494, .16, .009, .043), .6)
+  'credits': {'Creator': 'hertn', 'Icons': 'hertn'}}, open('skin.json', 'w'), indent=2)

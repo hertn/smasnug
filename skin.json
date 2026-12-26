@@ -1,6 +1,6 @@
 {
   "name": "Smasnug",
-  "version": "1.2",
+  "version": "1.3",
   "background": {
     "color": "#112f42"
   },
@@ -136,13 +136,8 @@
     "width": 600,
     "background": "#11405af5"
   },
-  "sounds": {
-    "forward": "forward.wav",
-    "back": "back.wav",
-    "open": "open.wav"
-  },
   "credits": {
     "Creator": "hertn",
-    "Icons and sounds": "hertn"
+    "Icons": "hertn"
   }
 }

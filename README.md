@@ -18,7 +18,6 @@
 - One strip of square app tiles; the chosen one fills the strip
 - What the chosen app has to offer fills the screen, or stands in a row above the strip. An app that offers nothing gets a glow in its own colours
 - Icons for settings, inputs, the app store and skins
-- A soft, low note for every move
 
 ## Install
 
@@ -27,7 +26,7 @@ You need [Skinny Launcher](https://github.com/hertn/skinny-launcher) 1.0.1 or la
 1. Download the skin from the [skin library](https://hertn.github.io/skinny-launcher-skins/).
 2. On the TV open **Settings > Add skins and videos**, open the address it shows, and drop the zip there.
 
-Icons and sounds are made for this skin. It is not made by, or connected to, any maker of TVs.
+The icons are made for this skin. It is not made by, or connected to, any maker of TVs.
 
 ## Support
 
