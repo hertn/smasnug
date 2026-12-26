@@ -10,8 +10,8 @@
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><img src="pictures/home.jpg" width="100%" alt="A soft red glow above a blue strip with small icons on the left and square app tiles, the chosen tile larger"><br><b>Home</b></td>
-    <td width="50%" align="center" valign="top"><img src="pictures/buttons.jpg" width="100%" alt="The same screen with one of the small icons chosen: it has a light blue square and its name under it"><br><b>Buttons</b></td>
+    <td width="50%" align="center" valign="top"><img src="screenshot.jpg" width="100%" alt="A row of film and series posters under the words Continue Watching, over a blue glow. Under it a blue strip with three small icons and square app tiles, Stremio chosen"><br><b>Home</b></td>
+    <td width="50%" align="center" valign="top"><img src="pictures/buttons.jpg" width="100%" alt="The same screen with the small Settings icon chosen: it has a light blue square and its name under it"><br><b>Buttons</b></td>
   </tr>
 </table>
 
