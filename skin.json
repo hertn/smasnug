@@ -1,0 +1,129 @@
+{
+  "name": "Smasnug",
+  "version": "1.0",
+  "background": {
+    "image": "back.jpg"
+  },
+  "effects": {
+    "smooth": true,
+    "glass": true
+  },
+  "animations": {
+    "move": "smooth",
+    "moveSpeed": 1.5,
+    "open": "fade"
+  },
+  "clock": {
+    "x": 1860,
+    "y": 60,
+    "size": 46,
+    "weight": 500,
+    "color": "#ffffff",
+    "align": "right",
+    "shadow": "#00000080"
+  },
+  "decorations": [
+    {
+      "text": "{app}",
+      "x": 60,
+      "y": 616,
+      "size": 38,
+      "weight": 500,
+      "color": "#ffffff"
+    }
+  ],
+  "apps": {
+    "layout": "row",
+    "x": 60,
+    "y": 906,
+    "width": 204,
+    "gap": 6,
+    "spread": true,
+    "selected": {
+      "grow": 1.18,
+      "border": "#ffffff",
+      "borderWidth": 5
+    },
+    "name": {
+      "show": "never"
+    }
+  },
+  "settingsButton": {
+    "x": 74,
+    "y": 692,
+    "size": 104,
+    "gap": 72,
+    "color": "#3b4753",
+    "background": "#ffffffd9",
+    "selected": {
+      "background": "#ffffff",
+      "border": "#2aa3ff",
+      "borderWidth": 8,
+      "grow": 1.12
+    },
+    "names": {
+      "size": 28,
+      "color": "#ffffff"
+    },
+    "buttons": [
+      {
+        "does": "settings"
+      },
+      {
+        "does": "inputs",
+        "image": "inputs.png"
+      },
+      {
+        "does": "store",
+        "image": "store.png"
+      },
+      {
+        "does": "skins",
+        "image": "skins.png"
+      }
+    ]
+  },
+  "menu": {
+    "x": 60,
+    "y": 180,
+    "width": 900,
+    "rowHeight": 78,
+    "size": 36,
+    "color": "#ffffff",
+    "background": "#12293ab3",
+    "title": {
+      "x": 84,
+      "y": 80,
+      "size": 54,
+      "weight": 500,
+      "color": "#ffffff"
+    },
+    "preview": {
+      "x": 1080,
+      "y": 330,
+      "width": 740,
+      "border": "#ffffff",
+      "borderWidth": 4
+    },
+    "selected": {
+      "color": "#ffffff",
+      "background": "#1f8fe0"
+    }
+  },
+  "options": {
+    "x": 1260,
+    "y": 200,
+    "width": 600,
+    "background": "#12293acc"
+  },
+  "sounds": {
+    "forward": "forward.wav",
+    "back": "back.wav",
+    "open": "open.wav"
+  },
+  "credits": {
+    "Creator": "hertn",
+    "Icons and sounds": "hertn",
+    "Photo": "Denali National Park"
+  }
+}
