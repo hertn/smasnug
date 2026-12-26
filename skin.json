@@ -1,8 +1,8 @@
 {
   "name": "Smasnug",
-  "version": "1.1",
+  "version": "1.2",
   "background": {
-    "image": "back.jpg"
+    "color": "#112f42"
   },
   "effects": {
     "smooth": true
@@ -10,7 +10,7 @@
   "animations": {
     "move": "smooth",
     "moveSpeed": 1.6,
-    "background": "cut"
+    "background": "fade"
   },
   "clock": {
     "x": 1860,
@@ -23,9 +23,9 @@
   },
   "decorations": [
     {
-      "image": "back.jpg",
+      "image": "strip.png",
       "x": 0,
-      "y": 0,
+      "y": 600,
       "width": 1920
     }
   ],
@@ -49,7 +49,7 @@
   "shelf": {
     "title": {
       "x": 60,
-      "y": 556,
+      "y": 737,
       "size": 34,
       "weight": 500,
       "color": "#ffffff"
@@ -58,7 +58,7 @@
     "posters": {
       "x": 60,
       "bottom": 850,
-      "height": 214,
+      "height": 300,
       "gap": 10,
       "headingSize": 28,
       "color": "#ffffff",
@@ -143,7 +143,6 @@
   },
   "credits": {
     "Creator": "hertn",
-    "Icons and sounds": "hertn",
-    "Photo": "Denali National Park"
+    "Icons and sounds": "hertn"
   }
 }
