@@ -1,6 +1,6 @@
 <h1 align="center">Smasnug</h1>
 
-<p align="center">Full-screen artwork with a strip of apps along the bottom, for Skinny Launcher on Android TV and Google TV.</p>
+<p align="center">Full-screen artwork with a strip of apps along the bottom, for Skinny Launcher on Android TV.</p>
 
 <p align="center">
   <a href="https://hertn.github.io/skinny-launcher-skins/"><img src="https://img.shields.io/badge/skin%20library-download-2ea44f?style=flat&amp;labelColor=15181e" alt="Download from the skin library"></a>
