@@ -13,6 +13,10 @@
     <td width="50%" align="center" valign="top"><img src="screenshot.jpg" width="100%" alt="A row of film and series posters under the words Continue Watching, over a blue glow. Under it a blue strip with three small icons and square app tiles, Stremio chosen"><br><b>Home</b></td>
     <td width="50%" align="center" valign="top"><img src="pictures/buttons.jpg" width="100%" alt="The same screen with the small Settings icon chosen: it has a light blue square and its name under it"><br><b>Buttons</b></td>
   </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="pictures/control-center.jpg" width="100%" alt="A dark blue bar down the right side with the time, the date and a list from Wi-Fi to Turn off"><br><b>Control center</b></td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 - One strip of square app tiles; the chosen one fills the strip
